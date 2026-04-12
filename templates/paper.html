@@ -1,0 +1,31 @@
+<html>
+<head>
+  <title>Paper</title>
+</head>
+<body>
+  <a href="/paper_search">Paper search</a>
+   <h2>Paper details </h2>
+   
+   Title: <b>{{ data['papers'][0]['title'] }}</b><br>
+   {% for a in data['papers'][0]['authors'] %}
+   <tr>
+     <td><a href="{{ url_for('author', id=a['authorId']) }}">{{a['name']}}</a></td><td></td>
+   </tr>
+   {% endfor %}<br>
+   <p></p>
+   Abstract: {{ data['papers'][0]['abstract'] }}&nbsp;<br>
+   TL;DR: {{ data['papers'][0]['tldr']['text'] }}
+   <p></p>
+   Citation count: <a href="{{ url_for('paper_citations', id=id) }}">{{ data['papers'][0]['citationCount'] }}</a>&nbsp;
+   Year: {{ data['papers'][0]['year'] }}&nbsp;
+   Venue: {{ data['papers'][0]['venue'] }}<br>
+   
+   <hr>
+   {% set new_url = rec_url + id + rec_fields %}
+   
+   <p>Recommend similar <a href="{{ url_for('paper_recommended_results', id=id) }}">papers</a></p>
+
+   <p>Recommend similar <a href="{{ url_for('author_recommended_results', id=id) }}">authors</a></p>
+   
+   </body>
+</html>

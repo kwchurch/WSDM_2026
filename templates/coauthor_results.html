@@ -1,0 +1,12 @@
+<html>
+  <title>Coauthors for {{name}} </title>
+<body>
+  <a href="/paper_search">Paper search</a>
+  <h3>Coauthors for {{name}} </h3>
+<hr>
+  <br>
+    {% for d in data['coauthors'] %}
+      <a href="{{ url_for('author', id=d['authorId']) }}">{{d['name']}}</a>&nbsp; &nbsp; <br>  
+      {% endfor %}
+</body>
+</html>

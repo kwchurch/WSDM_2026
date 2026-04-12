@@ -1,0 +1,31 @@
+<html>
+<head>
+  <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/mainpage.css') }}">
+  <title>Better Together Demo</title>
+</head>
+<style type="text/css"> 
+  h2 {
+    color: black;
+  }
+  .author {
+   color: green;
+ }
+ .title {
+   color: blue;
+ }
+ 
+ </style> 
+ 
+<body>
+  <a href="/paper_search">Paper search</a>
+  <center>
+  <h2>Academic Search using SAPI</h2>
+  <form action="/paper_results" method="POST">
+    <input type="text" name="query" size="60" placeholder="Enter paper search query">
+    <input type="hidden" name="method" value="combined">
+    <button type="submit">Search</button>
+  </form>
+  </center>
+
+</body>
+</html>

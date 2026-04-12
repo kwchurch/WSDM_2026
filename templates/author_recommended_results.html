@@ -1,0 +1,12 @@
+<html>
+  <title>Recommended Authors for {{id}} </title>
+<body>
+  <a href="/paper_search">Paper search</a>
+  <h3>Recommended Authors </h3>
+<hr>
+  <br>
+    {% for d in data['experts'] %}
+      <a href="{{ url_for('author', id=d['authorId']) }}">{{d['name']}}</a>&nbsp; &nbsp; <br>  
+      {% endfor %}
+</body>
+</html>

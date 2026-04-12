@@ -1,0 +1,31 @@
+<html>
+  <title>Search Results</title>
+<body>
+  <a href="/paper_search_ab">Paper search_ab</a>
+  <center>
+    <h2>Academic Search using SAPI - AB Testing</h2>
+    <form action="/paper_results_ab" method="POST">
+      <input type="text" name="query" size="60" value="{{query}}">
+      <button type="submit">Search</button>
+    </form>
+    </center>
+<table>
+   <tr>
+    <th>Prone</th>
+    <th></th>
+    <th>Specter</th>
+  </tr>
+  {% for i in range(0,a_len) %}
+  <tr>
+    <td><a href="{{ url_for('paper', id=123) }}">{{a_data['search_results'][i]['title']}}</a></td>
+    <td>&nbsp;</td>
+    <td><a href="{{ url_for('paper', id=123) }}">{{b_data['search_results'][i]['title']}}</a></td>
+  
+  </tr>
+  
+ {% endfor %}   
+
+</table>
+
+</body>
+</html>

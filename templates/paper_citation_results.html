@@ -1,0 +1,41 @@
+<html>
+  
+  <style type="text/css"> 
+    h2 {
+      color: black;
+    }
+    .author {
+     color: green;
+   }
+   .title {
+     color: blue;
+   }
+   
+   </style> 
+   
+  <title>Citation results for {{id}}</title>
+<body>
+  <a href="/paper_search">Paper search</a>
+<h3>Citation results </h3>
+<table>
+    {% for d in data['citations'] %}
+    <tr>
+      <td><a href="{{ url_for('paper', id=d['citingPaper']['paperId']) }}" class="title">{{d['citingPaper']['title']}}</a></td>
+    </tr>
+    <tr>
+      <td>
+        {% for author in d['citingPaper']['authors'] %}
+        
+         <a href="{{ url_for('author', id=author['authorId']) }}" class="author">{{author['name']}}</a>&nbsp;
+         
+      {% endfor %}
+      </td>
+    </tr>   
+    <tr>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+   {% endfor %}
+</table>
+</body>
+</html>

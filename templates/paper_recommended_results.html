@@ -1,0 +1,46 @@
+<html>
+  <style type="text/css"> 
+    h2 {
+      color: black;
+    }
+    .author {
+     color: green;
+   }
+   .title {
+     color: blue;
+   }
+   
+   </style> 
+   
+  <title>Recommended Papers </title>
+<body>
+  <a href="/paper_search">Paper search</a>
+  <h2>Recommended Papers</h2>
+
+
+  <br>
+<table>
+    {% for d in data['jj']['recommendedPapers'] %}
+    <tr>
+      <td><a href="{{ url_for('paper', id=d['paperId']) }}" class="title">{{d['title']}}</a></td>
+      {% if d['pdfs'] %}
+         <a href="{{d['pdfs'][0]}}"> [PDF]</a>
+        {% endif %}
+    </tr>
+    <tr>
+      <td>
+        {% for author in d['authors'] %}
+        
+         <a href="{{ url_for('author', id=author['authorId']) }}" class="author">{{author['name']}}</a>&nbsp;
+         
+      {% endfor %}
+      </td>
+    </tr>   
+    <tr>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+   {% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<html>
+  <head><link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/mainpage.css') }}"></head>
+  <style type="text/css"> 
+   h2 {
+     color: black;
+   }
+   .author {
+    color: green;
+  }
+  .title {
+    color: blue;
+  }
+  
+  </style> 
+  <title>Search Results</title>
+<body>
+  <a href="/paper_search">Paper search</a>
+  <center>
+    <h2>Academic Search using SAPI</h2>
+    <form action="/paper_results" method="POST">
+      <input type="text" name="query" size="60" value="{{query}}">
+      <input type="hidden" name="method" value="combined">
+      <button type="submit">Search</button>
+    </form>
+    </center>
+Results ranked by 
+ {% if method_selected == "combined" %}
+    Combined </a>&nbsp; 
+    <a href="{{ url_for('paper_results', query=query, method='specter') }}">Specter </a>&nbsp; 
+    <a href="{{ url_for('paper_results', query=query, method='prone') }}">Prone</a>
+ {% elif method_selected == "specter" %}
+    <a href="{{ url_for('paper_results', query=query, method='combined') }}">Combined </a>&nbsp; 
+    Specter&nbsp; 
+    <a href="{{ url_for('paper_results', query=query,method='prone') }}">Prone</a>
+ {% else %}
+    <a href="{{ url_for('paper_results', query=query, method='combined') }}">Combined </a>&nbsp; 
+    <a href="{{ url_for('paper_results', query=query, method='specter') }}">Specter </a>&nbsp; 
+    Prone
+ {% endif %}
+ <br>
+<table>
+    {% for d in data['papers'] %}
+    <tr>
+      
+      <td><a href="{{ url_for('paper', id=d['paperId']) }}" class="title">{{d['title']}}</a>&nbsp;
+        {% if d['pdfs'] %}
+         <a href="{{d['pdfs'][0]}}"> <b>[PDF]</b></a>
+        {% endif %}
+    </td>
+      
+    </tr>
+    <tr>
+      <td>
+        
+        {% for author in d['authors'] %}
+        
+        <a href="{{ url_for('author', id=author['authorId']) }}" class="author">{{author['name']}}</a>&nbsp;
+         
+      {% endfor %}
+        </td>
+    </tr>   
+    <tr>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+   {% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<html>
+
+  <style type="text/css"> 
+    h2 {
+      color: black;
+    }
+    .author {
+     color: green;
+   }
+   .title {
+     color: blue;
+   }
+   
+   </style> 
+  <title>Author</title>
+
+<body>
+  <a href="/paper_search">Paper search</a>
+  <h2>Author details</h2>
+   Name: {{ data['name'] }} <br>
+   {% if data['affiliations'] %}
+       Affiliation: {{ data['affiliations'][0] }} &nbsp;
+   {% endif %}
+   {% if data['homepage'] %}
+      Homepage: <a href="{{data['homepage']}}"> {{ data['homepage'] }}</a>
+   {% endif %}
+   Paper count: {{ data['paperCount'] }} &nbsp;
+   Citation count: {{ data['citationCount'] }} &nbsp;
+   h-index: {{ data['hIndex'] }}<br>
+   List of <a href="{{ url_for('coauthor_results', query=data['name'])}}">coauthors</a>
+   <p>{{coauthors}}</p>
+   
+<hr>
+<b>Publications</b>
+<table>
+{% for paper in data['papers'] %}
+        <tr><td>
+          <a href="{{ url_for('paper', id=paper['paperId']) }}" class="title">{{paper['title']}}</a>
+        
+          {% if paper['pdfs'] %}
+           <a href="{{paper['pdfs'][0]}}"> [PDF]</a>
+          {% endif %}
+          </td>
+        </tr>
+        <tr>
+        <td>
+          {% for author in paper['authors'] %}
+          
+           <a href="{{ url_for('author', id=author['authorId']) }}" class="author">{{author['name']}}</a>&nbsp;
+           
+        {% endfor %}
+        </td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+{% endfor %}
+    </tr>
+</table>
+
+</body>
+</html>

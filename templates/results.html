@@ -1,0 +1,25 @@
+<html>
+<head>
+  <title>Search Results</title>
+</head>
+<body>
+  <a href="/paper_search">Paper search</a>
+  <h2>Search results</h2>
+<table>
+    {% for d in data %}
+    <tr>
+      <td><a href="{{ url_for('author', id=d['authorId']) }}">{{d['name']}}</a></td><td></td>
+    </tr>
+    
+        {% for paper in d['papers'] %}
+        <tr>
+          <td></td><td>
+            <a href="{{ url_for('paper', id=paper['paperId']) }}">{{paper['title']}}</a>  
+       </td>
+      </tr>
+      {% endfor %}
+       
+{% endfor %}
+</table>
+</body>
+</html>
